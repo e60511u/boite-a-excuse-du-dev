@@ -22,7 +22,7 @@ function sentSql(): string {
 }
 
 // Bonus F4 : retirez le `.skip` une fois `listTopExcuses` écrite dans src/lib/excuses.ts.
-describe.skip("listTopExcuses (F4)", () => {
+describe("listTopExcuses (F4)", () => {
   beforeEach(() => {
     mockedQuery.mockReset();
     mockedQuery.mockResolvedValue([]);

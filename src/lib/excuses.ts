@@ -47,6 +47,16 @@ export async function voteForExcuse(id: number): Promise<number | null> {
   return rows.length > 0 ? rows[0].votes : null;
 }
 
+/**
+ * F4 (bonus) : les 10 excuses les plus votées. À égalité de votes, la plus
+ * ancienne d'abord, puis le plus petit identifiant.
+ */
+export async function listTopExcuses(): Promise<Excuse[]> {
+  return query<Excuse>(
+    `SELECT ${COLUMNS} FROM excuse ORDER BY votes DESC, created_at ASC, id ASC LIMIT 10`,
+  );
+}
+
 /** F5 : une excuse tirée au hasard par la base, ou `null` si la table est vide. */
 export async function getRandomExcuse(): Promise<Excuse | null> {
   const rows = await query<Excuse>(`SELECT ${COLUMNS} FROM excuse ORDER BY random() LIMIT 1`);
